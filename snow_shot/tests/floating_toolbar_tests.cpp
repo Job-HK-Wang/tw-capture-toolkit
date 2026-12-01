@@ -1136,6 +1136,7 @@ void reveal(FloatingToolbarController& controller) {
 }
 void verifyMenuLifecycle() {
     const storage::FloatingToolbarSettings stored;
+    stored.setToolbarMode(false);
     stored.setHideInFullscreen(false);
     FloatingToolbarController controller(nullptr, [](QScreen*) { return false; });
     stored.setEnabled(true);
@@ -1159,9 +1160,10 @@ void verifyMenuLifecycle() {
     require(storage::ScreenshotToolbarSettings().setLayout(
                 storage::ScreenshotToolbarLayoutKind::FloatingTools, separateTools),
             "separate tool positions create the overflow fixture");
+    stored.setToolbarMode(true);
     pump();
-    reveal(controller);
     auto* toolbar = window("floatingToolbarWindow");
+    require(toolbar && toolbar->isVisible(), "toolbar mode exposes overflow on a narrow desktop");
     adqt::widgets::AdButton* overflow = nullptr;
     for (auto* candidate : toolbar->findChildren<adqt::widgets::AdButton*>())
         if (candidate->accessibleName() == QStringLiteral("More tools"))
@@ -1185,7 +1187,6 @@ void verifyMenuLifecycle() {
     QObject::connect(&controller, &FloatingToolbarController::actionRequested, &controller,
                      [&](const QString& id) { requested.append(id); });
     for (const auto& action : kOptionalActions) {
-        reveal(controller);
         overflow->click();
         auto* popup = overflow->findChild<adqt::widgets::AdContextMenu*>();
         require(popup && popup->isPopupVisible(), "overflow opens for optional actions");
@@ -1196,7 +1197,10 @@ void verifyMenuLifecycle() {
         item->trigger();
         require(requested == QStringList{QString::fromLatin1(action.id)},
                 "overflow dispatches each optional action exactly once");
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::MetaCall);
         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        require(!overflow->findChild<adqt::widgets::AdContextMenu*>(),
+                "a triggered overflow menu is retired before opening another");
     }
     stored.setEnabled(false);
     pump();

@@ -851,7 +851,7 @@
       "allowedStringValues": [],
       "defaultJsonType": 1,
       "defaultStringIsNull": false,
-      "defaultValue": false,
+      "defaultValue": true,
       "integerRange": null,
       "key": "screenshot_translation/copy_translation_results_as_image",
       "maximumListItems": -1,
@@ -2396,6 +2396,16 @@
       "defaultValue": {},
       "integerRange": null,
       "key": "drawing/watermark_style",
+      "maximumListItems": -1,
+      "valueKind": "Structured"
+    },
+    {
+      "allowedStringValues": [],
+      "defaultJsonType": 5,
+      "defaultStringIsNull": false,
+      "defaultValue": {},
+      "integerRange": null,
+      "key": "drawing/stamp_style",
       "maximumListItems": -1,
       "valueKind": "Structured"
     },
@@ -4017,7 +4027,8 @@
         "filter",
         "eraser",
         "watermark",
-        "speech-bubble"
+        "speech-bubble",
+        "stamp"
       ],
       "defaultJsonType": 3,
       "defaultStringIsNull": false,
@@ -4073,6 +4084,9 @@
           ],
           [
             "watermark"
+          ],
+          [
+            "stamp"
           ],
           [
             "separator"
