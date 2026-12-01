@@ -121,7 +121,7 @@ def test_launch(root, real_ollama):
         assert result["interface"]["language"] == "zh_TW", f"Unexpected locale: {result['interface']['language']}"
         assert result["updates"]["mode"] == "manual", f"Unexpected update mode: {result['updates']['mode']}"
         launcher = result["floating_toolbar"]
-        assert launcher["enabled"] and launcher["mode"] == "toolbar" and launcher["opacity"] == 50
+        assert launcher["enabled"] and launcher["mode"] == "icon" and launcher["opacity"] == 50
         assert launcher["hide_during_capture"] and not result["mcp"]["enabled"]
         google, ollama = result["api_configuration"]["text_translation"]
         assert result["screenshot_translation"]["model"] == f"translation:{google['id']}"

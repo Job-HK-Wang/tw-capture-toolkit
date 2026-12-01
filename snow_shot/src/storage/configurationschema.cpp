@@ -891,13 +891,8 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
     {u"floating_toolbar/hide_in_fullscreen", booleanDefault(true), ConfigurationValueKind::Boolean},
     {u"floating_toolbar/hide_during_capture", booleanDefault(true),
      ConfigurationValueKind::Boolean},
-#ifdef Q_OS_WIN
-    {u"floating_toolbar/mode", stringDefault(u"toolbar"), ConfigurationValueKind::String, nullptr,
-     &kSchemaAllowed0},
-#else
     {u"floating_toolbar/mode", stringDefault(u"icon"), ConfigurationValueKind::String, nullptr,
      &kSchemaAllowed0},
-#endif
     {u"floating_toolbar/placement", emptyObjectDefault(), ConfigurationValueKind::Structured},
     {u"floating_toolbar/layout", factoryDefault(SchemaDefaultFactory::FloatingToolbar),
      ConfigurationValueKind::Structured},

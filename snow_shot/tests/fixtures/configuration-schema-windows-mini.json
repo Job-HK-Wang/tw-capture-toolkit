@@ -159,7 +159,7 @@
       ],
       "defaultJsonType": 3,
       "defaultStringIsNull": false,
-      "defaultValue": "toolbar",
+      "defaultValue": "icon",
       "integerRange": null,
       "key": "floating_toolbar/mode",
       "maximumListItems": -1,

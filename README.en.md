@@ -18,7 +18,7 @@ The first launch uses Traditional Chinese. To switch to English, open **程式�
 
 ### Floating toolbar and Windows taskbar shortcut
 
-On Windows, a fresh build from the current source opens directly in floating toolbar mode. Right-click the toolbar and select **Toolbar mode** to switch to the snowflake icon and use the full menu. Existing installations keep their saved mode. The `v1.6.5-public.4` ZIP above starts in snowflake mode. Right-click the snowflake and select **Icon mode** to switch to the floating toolbar.
+On Windows, the app starts with a semi-transparent floating snowflake. Click once to open the full menu. To switch to the persistent floating toolbar, right-click the snowflake and select **Icon mode**. The app remembers your choice for subsequent launches.
 
 For one-click launch, place the extracted portable build in a permanent folder. Run the command below in Windows PowerShell to create a Start menu shortcut, then search for **TW Capture Toolkit**, right-click it, and select **Pin to taskbar**. The shortcut opens the launcher with translation support. If you move the portable folder, recreate and pin the shortcut again.
 
@@ -86,7 +86,7 @@ To enable paragraph grouping, place a lawfully obtained, matching model at the p
 | Area | Upstream Snow Shot 1.6.5 | TW Capture Toolkit |
 | --- | --- | --- |
 | Language and updates | Upstream settings and system language | Traditional Chinese (Taiwan), manual update checks, and a separate portable data directory |
-| Desktop launcher | Optional floating toolbar | The current source defaults to a half-transparent toolbar. The `v1.6.5-public.4` ZIP defaults to the snowflake menu. |
+| Desktop launcher | Optional floating toolbar | Enabled by default as a half-transparent snowflake. One click opens the full menu, and the persistent floating toolbar is also available. |
 | Lines and arrows | Straight-line drawing and existing control-point editing | Drag anywhere on a line or arrow to bend it and continue free polyline segments after releasing the mouse |
 | Stamps and watermarks | Text watermark | Text and image stamps, local image background removal, tiled watermark layers, and portable presets |
 | Translation | User-configured third-party translation APIs | Self-contained .NET launcher with Google Translate in the browser and local Ollama |

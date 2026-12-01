@@ -116,8 +116,8 @@ adqt::widgets::AdContextMenu* context(QWidget* target) {
 void verifySettings() {
     const storage::FloatingToolbarSettings stored;
 #ifdef Q_OS_WIN
-    require(stored.enabled() && stored.toolbarMode(),
-            "Windows opens the floating toolbar in toolbar mode by default");
+    require(stored.enabled() && !stored.toolbarMode(),
+            "Windows shows the floating icon by default");
 #else
     require(!stored.enabled() && !stored.toolbarMode(), "initial floating toolbar mode");
 #endif
