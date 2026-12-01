@@ -62,6 +62,32 @@ def parse_pe_imports(path: Path):
     return sorted(set(dlls), key=str.casefold)
 
 
+def read_build_configuration(buildtrees, linkage, baseline_path, baseline):
+    ffmpeg_log = buildtrees / "ffmpeg/build-x64-windows-static-rel-config.log"
+    opencv_cache = buildtrees / "opencv4/config-x64-windows-static-rel-CMakeCache.txt.log"
+    if ffmpeg_log.is_file() and opencv_cache.is_file():
+        with ffmpeg_log.open(encoding="utf-8", errors="replace") as stream:
+            flags = sorted(set(re.findall(r"--(?:enable|disable)-[a-zA-Z0-9_,.=-]+", stream.readline())))
+        opencv_ipp = "WITH_IPP:BOOL=OFF" not in opencv_cache.read_text(encoding="utf-8", errors="replace")
+        evidence = {"source": "build_logs"}
+    else:
+        if baseline is None:
+            raise ValueError("FFmpeg and OpenCV build logs are missing. Supply a verified --baseline.")
+        fields = ("library", "port", "sha256")
+        old_inputs = {tuple(item[key] for key in fields) for item in baseline["linker_inputs"]}
+        new_inputs = {tuple(item[key] for key in fields) for item in linkage}
+        if old_inputs != new_inputs or not {"ffmpeg", "opencv4"} <= {item["port"] for item in linkage}:
+            raise ValueError("Linked library names, packages or SHA-256 hashes differ from the baseline.")
+        flags = baseline["ffmpeg_configure_switches"]
+        opencv_ipp = baseline["opencv_ipp"]
+        evidence = {"source": "verified_baseline", "baseline_sha256": sha256(baseline_path)}
+
+    required = {"--enable-gpl", "--enable-libx264", "--enable-libx265"}
+    if not required <= set(flags) or "--enable-nonfree" in flags or opencv_ipp is not False:
+        raise ValueError("FFmpeg or OpenCV configuration does not match the reviewed release settings.")
+    return flags, evidence
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--source", required=True, type=Path)
@@ -78,7 +104,7 @@ def main():
     build = args.build_dir.resolve(strict=True)
     vcpkg_root = args.vcpkg_root.resolve(strict=True)
     vcpkg_installed = args.vcpkg_installed.resolve(strict=True)
-    vcpkg_buildtrees = (args.vcpkg_buildtrees or (vcpkg_root / "buildtrees")).resolve(strict=True)
+    vcpkg_buildtrees = (args.vcpkg_buildtrees or (vcpkg_root / "buildtrees")).resolve()
     qt_prefix = args.qt_prefix.resolve(strict=True)
     dep_dir = args.dep_dir.resolve(strict=True)
 
@@ -108,13 +134,10 @@ def main():
         file = vcpkg_installed / "x64-windows-static/lib" / relative
         linkage.append({"library": relative, "port": port, "sha256": sha256(file)})
 
-    config_log = vcpkg_buildtrees / "ffmpeg/build-x64-windows-static-rel-config.log"
-    with config_log.open(encoding="utf-8", errors="replace") as stream:
-        flags = sorted(set(re.findall(r"--(?:enable|disable)-[a-zA-Z0-9_,.=-]+", stream.readline())))
-    assert "--enable-gpl" in flags and "--enable-nonfree" not in flags
-    assert {"--enable-libx264", "--enable-libx265"} <= set(flags)
-    cv_cache = vcpkg_buildtrees / "opencv4/config-x64-windows-static-rel-CMakeCache.txt.log"
-    assert "WITH_IPP:BOOL=OFF" in cv_cache.read_text(encoding="utf-8", errors="replace")
+    baseline = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
+    flags, configuration_evidence = read_build_configuration(
+        vcpkg_buildtrees, linkage, args.baseline, baseline
+    )
 
     qt_prefix_pattern = re.escape(qt_prefix.name)
     qt_libraries = sorted(set(re.findall(
@@ -164,8 +187,8 @@ def main():
         pe_imports[rel] = parse_pe_imports(file)
 
     baseline_diff = None
-    if args.baseline and args.baseline.is_file():
-        base = json.loads(args.baseline.read_text(encoding="utf-8"))
+    if baseline is not None:
+        base = baseline
         base_inputs = {x["library"] for x in base.get("linker_inputs", [])}
         curr_inputs = {x["library"] for x in linkage}
         base_syms = {x["library"] for x in base.get("linker_inputs", []) if x.get("map_symbol_rows", 0) > 0}
@@ -196,6 +219,7 @@ def main():
         "qt_source_sha256": expected,
         "ffmpeg_configure_switches": flags,
         "opencv_ipp": False,
+        "dependency_configuration_evidence": configuration_evidence,
         "helper_payload_sha256": {name: sha256(file) for name, file in helpers.items()},
         "pe_imports": pe_imports,
         "release_configuration": production_options,

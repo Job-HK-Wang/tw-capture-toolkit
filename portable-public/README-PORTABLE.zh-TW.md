@@ -1,4 +1,4 @@
-# Snow Shot 1.6.5-public.4 臺灣繁中非官方改版
+# TW Capture Toolkit 1.6.5-public.5 臺灣繁中非官方改版
 
 將 ZIP 完整解壓縮到有寫入權限的資料夾，再開啟 `SnowShot-翻譯版.exe`。首次啟動會在 `bin/portable` 建立設定，並在本機產生兩把翻譯服務專用金鑰。程式預設使用臺灣繁體中文（`zh_TW`）與手動更新。
 

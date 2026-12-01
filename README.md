@@ -2,15 +2,15 @@
 
 **臺灣繁中截圖工具箱 · 基於 Snow Shot 的非官方衍生版**
 
-**臺灣繁體中文** · [English](README.en.md) · [下載 Windows x64 可攜版](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4)
+**臺灣繁體中文** · [English](README.en.md) · [下載 Windows x64 可攜版](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [改版紀錄](CHANGELOG.md)
 
 TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/snow-shot) 為基礎，沿用上游的截圖、標註、固定畫面、捲動截圖與螢幕錄製等功能。原始專案、作者與授權聲明見[上游 README 原文](README.upstream.md)及[授權資訊](LICENSE.md)。本版基於上游[標籤 `v1.6.5_snow-shot`](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot)，上游提交為 [`95b7074`](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f)。[上游 Releases](https://github.com/mg-chao/snow-shot/releases) 提供原版。
 
-此改版新增或調整半透明桌面雪花選單、線條拉彎與自由折線、圖文蓋章、Windows 內建離線 OCR，以及 Google 網頁與本機 Ollama 兩種翻譯方式。版本為 `1.6.5-public.4`，發行 ZIP 與啟動程式沿用 `SnowShot-…` 檔名。
+此改版新增或調整半透明桌面雪花選單、線條拉彎與自由折線、圖文蓋章、Windows 內建離線 OCR，以及 Google 網頁與本機 Ollama 兩種翻譯方式。版本為 `1.6.5-public.5`，發行 ZIP 與啟動程式沿用 `SnowShot-…` 檔名。
 
 ## 快速上手
 
-1. 從 [Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4) 下載 `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`，完整解壓縮至可寫入的資料夾。可用隨附的 `SHA256SUMS.txt` 驗證下載。
+1. 從 [Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) 下載 `SnowShot-1.6.5-zh-TW-public.5-windows-x64-portable.zip`，完整解壓縮至可寫入的資料夾。可用隨附的 `SHA256SUMS.txt` 驗證下載。
 2. 開啟 `SnowShot-翻譯版.exe`。可攜包已含 .NET Runtime 與 ASP.NET Core 10.0.15。
 3. 點桌面雪花，在「桌面功能」與「繪圖工具」兩個分頁切換。想變更快捷鍵、介面或翻譯設定，可從選單底部開啟「程式設定」。切換語系時，前往「一般」→「語言」。
 4. 首次啟動會將設定寫入 `bin/portable/config.json`，預設臺灣繁體中文（`zh_TW`）與手動檢查更新。遠端 MCP 預設停用，翻譯服務用的兩把金鑰在本機產生。
@@ -159,6 +159,8 @@ python -B portable-public/audit/package_release.py --source . --dep-dir $depende
     --release-dir $releaseDir
 ```
 
+若 FFmpeg 或 OpenCV 的原始建置紀錄已不在本機，可將前一版已驗證的 `native-link-evidence.json` 傳入 `--baseline`。稽核會比對所有 vcpkg 連結輸入的檔名、套件與 SHA-256，全部相同時才沿用原建置設定證據。
+
 Rust 標準函式庫來源須對應穩定版及 nightly 的實際編譯器提交。使用已安裝的 `rust-src`，或以 `--stdlib-inventory` 提供兩份官方封存的核對清單。
 
 從產出的可攜 ZIP 進行端到端驗收。
@@ -179,7 +181,7 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
 
 ## 發行檔案與授權
 
-[GitHub Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4) 提供以下檔案，ZIP 檔名前綴為 `SnowShot-1.6.5-zh-TW-public.4`。
+[GitHub Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) 提供以下檔案，ZIP 檔名前綴為 `SnowShot-1.6.5-zh-TW-public.5`。
 
 - `-windows-x64-portable.zip` 含可攜程式、封裝執行階段和 `share/snow-shot/licenses/LICENSES.txt`。
 - `-source.zip` 含程式、啟動器、Windows OCR 轉接器、建置腳本與稽核工具的對應原始碼。

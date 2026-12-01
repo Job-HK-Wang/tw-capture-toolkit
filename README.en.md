@@ -2,7 +2,7 @@
 
 **Unofficial Snow Shot derivative for Windows x64**
 
-[臺灣繁體中文](README.md) · **English** · [Download v1.6.5-public.4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4)
+[臺灣繁體中文](README.md) · **English** · [Download the Windows x64 portable build](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [Changelog](CHANGELOG.en.md)
 
 Based on [Snow Shot `v1.6.5_snow-shot` by mg-chao](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). The upstream commit is [95b7074](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f). This repository publishes its own portable builds. See the [original upstream README](README.upstream.md) and [upstream Releases](https://github.com/mg-chao/snow-shot/releases).
 
@@ -10,7 +10,7 @@ Capture and annotate screenshots, edit existing images, record the screen, and e
 
 ## Quick start
 
-1. From [this project's Releases](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4), download `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
+1. From [this project's Releases](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest), download `SnowShot-1.6.5-zh-TW-public.5-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
 2. Extract the entire ZIP into a writable folder, then open `SnowShot-翻譯版.exe`. The launcher bundles the .NET and ASP.NET Core runtimes.
 3. Click the floating snowflake. Select a task in **Desktop actions**, start a capture with a tool in **Drawing tools**, or open **Settings** at the bottom.
 
@@ -193,6 +193,8 @@ python -B portable-public/audit/package_release.py --source . --dep-dir $depende
     --release-dir $releaseDir
 ```
 
+If the original FFmpeg or OpenCV build logs are unavailable, pass a reviewed `native-link-evidence.json` from an earlier release as `--baseline`. The audit reuses its configuration evidence only when the names, packages, and SHA-256 hashes of every vcpkg linker input match.
+
 Collect standard library sources for the exact stable and nightly toolchains used. Use their installed `rust-src` components, or pass `--stdlib-inventory` with an inventory and the two official archives it references.
 
 ```powershell
@@ -211,13 +213,13 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
 
 ## Release files and licenses
 
-The [v1.6.5-public.4 release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4) provides these files and `SHA256SUMS.txt`.
+The [v1.6.5-public.5 release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) provides these files and `SHA256SUMS.txt`.
 
 | File | Contents |
 | --- | --- |
-| `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip` | Windows x64 binaries, the translation launcher with .NET 10.0.15, and `share/snow-shot/licenses/LICENSES.txt` |
-| `SnowShot-1.6.5-zh-TW-public.4-source.zip` | Corresponding application, translation and Windows OCR source code, build scripts, and release audit scripts |
-| `SnowShot-1.6.5-zh-TW-public.4-native-dependency-sources.zip` | Official Qt 6.12.0 source and overlay, pinned vcpkg recipes and upstream archives, Rust crates and standard library sources, and linker map and PE import evidence |
+| `SnowShot-1.6.5-zh-TW-public.5-windows-x64-portable.zip` | Windows x64 binaries, the translation launcher with .NET 10.0.15, and `share/snow-shot/licenses/LICENSES.txt` |
+| `SnowShot-1.6.5-zh-TW-public.5-source.zip` | Corresponding application, translation and Windows OCR source code, build scripts, and release audit scripts |
+| `SnowShot-1.6.5-zh-TW-public.5-native-dependency-sources.zip` | Official Qt 6.12.0 source and overlay, pinned vcpkg recipes and upstream archives, Rust crates and standard library sources, and linker map and PE import evidence |
 
 The Snow Shot application and portable integration scripts are licensed under `GPL-3.0-or-later`. Bundled components keep their own licenses. [Project license](LICENSE.md) · [Copyright](snow_shot/COPYRIGHT) · [Third-party notices](snow_shot/THIRD_PARTY_NOTICES.md)
 
