@@ -2380,6 +2380,10 @@ void ApplicationController::handleLaunchRequest(const QStringList& arguments,
         m_impl->preserveShellLaunchForUpdate(request);
         return;
     }
+    // Windows forwards the executable name as the sole argument on a plain relaunch.
+    if (arguments.size() == 1 && !arguments.first().startsWith(QLatin1Char('-')) &&
+        m_impl->floatingToolbar.restoreAfterDismissal())
+        return;
 #endif
     m_impl->showMainWindow();
 }

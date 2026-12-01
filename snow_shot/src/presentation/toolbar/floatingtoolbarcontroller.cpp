@@ -376,6 +376,8 @@ class FloatingToolbarController::Impl {
         configuration = next;
         QObject::connect(next, &storage::ConfigurationStore::valueChanged, &q,
                          [this](const QString& key) {
+                             if (key == QStringLiteral("floating_toolbar/enabled"))
+                                 dismissed = false;
                              if (key == QStringLiteral("floating_toolbar/placement")) {
                                  if (!saving)
                                      restorePlacement();
@@ -852,7 +854,7 @@ class FloatingToolbarController::Impl {
             floating_toolbar::remember(anchor, anchorExtent(toolbarMode), bounds());
         const qreal previousScale = scale;
         const bool previousMode = toolbarMode;
-        enabled = settings.enabled();
+        enabled = settings.enabled() && !dismissed;
         toolbarMode = settings.toolbarMode();
         hideCapture = settings.hideDuringCapture();
         idleOpacity = settings.opacity() / 100.0;
@@ -1125,8 +1127,15 @@ class FloatingToolbarController::Impl {
             storage::FloatingToolbarSettings().setHideDuringCapture(value);
         });
         auto* close = context->addAction(text(QT_TRANSLATE_NOOP("FloatingToolbar", "Close")));
+#ifdef Q_OS_WIN
+        QObject::connect(close, &QAction::triggered, &q, [this] {
+            dismissed = true;
+            queueRefresh(false);
+        });
+#else
         QObject::connect(close, &QAction::triggered, &q,
                          [] { storage::FloatingToolbarSettings().setEnabled(false); });
+#endif
         context->popupAt(position);
     }
     bool event(QObject* watched, QEvent* event) {
@@ -1241,6 +1250,7 @@ class FloatingToolbarController::Impl {
     qreal idleOpacity = 0.5;
     int menuDepth = 0;
     bool enabled = false, toolbarMode = false, hideCapture = true, fullscreenHidden = false;
+    bool dismissed = false;
     bool expanded = false, dragging = false, pressed = false, refreshQueued = false;
     bool saving = false, stopped = false, contentDirty = true;
 };
@@ -1252,6 +1262,13 @@ FloatingToolbarController::~FloatingToolbarController() {
 }
 void FloatingToolbarController::refreshConfiguration() {
     m_impl->queueRefresh();
+}
+bool FloatingToolbarController::restoreAfterDismissal() {
+    if (!m_impl->dismissed || m_impl->stopped || !storage::FloatingToolbarSettings().enabled())
+        return false;
+    m_impl->dismissed = false;
+    m_impl->queueRefresh(false);
+    return true;
 }
 void FloatingToolbarController::setCaptureActive(const QString& source, bool active) {
     if (active) {

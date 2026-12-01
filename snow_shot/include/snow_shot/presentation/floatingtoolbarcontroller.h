@@ -20,6 +20,7 @@ class FloatingToolbarController final : public QObject {
     explicit FloatingToolbarController(QObject* parent = nullptr, FullscreenDetector detector = {});
     ~FloatingToolbarController() override;
     void refreshConfiguration();
+    [[nodiscard]] bool restoreAfterDismissal();
     // Each producer owns a stable key. Restoring is deferred so capture-to-recording
     // transitions and overlapping acquisitions cannot briefly show the desktop surface.
     void setCaptureActive(const QString& source, bool active);

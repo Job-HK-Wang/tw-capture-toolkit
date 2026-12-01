@@ -1630,6 +1630,60 @@ void verifyIconActivation() {
     stored.setPlacement({});
     pump();
 }
+#ifdef Q_OS_WIN
+void verifyWindowsIconRelaunch() {
+    const storage::FloatingToolbarSettings stored;
+    stored.setEnabled(true);
+    stored.setToolbarMode(false);
+    stored.setHideInFullscreen(false);
+    const auto visibleIcon = [] {
+        auto* surface = window("floatingToolbarIconWindow");
+        require(surface && surface->isVisible(), "the floating snowflake is visible");
+        auto* button =
+            surface->findChild<QAbstractButton*>(QStringLiteral("floatingToolbarSnowflake"));
+        require(button, "the floating surface contains the snowflake button");
+        return button;
+    };
+    const auto dismiss = [&] {
+        auto* menu = context(visibleIcon());
+        require(menu && menu->isPopupVisible(), "the floating icon context menu is open");
+        menu->actions().last()->trigger();
+        pump();
+        require(stored.enabled() && !window("floatingToolbarIconWindow"),
+                "Close dismisses the snowflake without changing its saved preference");
+    };
+    {
+        FloatingToolbarController controller(nullptr, [](QScreen*) { return false; });
+        pump();
+        const QPoint position = visibleIcon()->mapToGlobal(QPoint());
+        dismiss();
+        controller.refreshConfiguration();
+        pump();
+        require(!window("floatingToolbarIconWindow"),
+                "a settings refresh leaves the temporarily closed snowflake hidden");
+        require(controller.restoreAfterDismissal(), "a relaunch restores the dismissed snowflake");
+        pump();
+        require(visibleIcon()->mapToGlobal(QPoint()) == position && !stored.toolbarMode(),
+                "the restored snowflake retains its mode and position");
+        dismiss();
+        stored.setEnabled(false);
+        pump();
+        require(!controller.restoreAfterDismissal() && !window("floatingToolbarIconWindow"),
+                "a relaunch respects an explicit disable in settings");
+        stored.setEnabled(true);
+        pump();
+        dismiss();
+    }
+    {
+        FloatingToolbarController controller(nullptr, [](QScreen*) { return false; });
+        pump();
+        visibleIcon();
+    }
+    stored.setEnabled(false);
+    stored.setHideInFullscreen(true);
+    pump();
+}
+#endif
 void verifyWindows(const QString& visualDirectory) {
     bool fullscreen = false;
     int polls = 0;
@@ -1913,13 +1967,23 @@ void verifyWindows(const QString& visualDirectory) {
     menu->actions().last()->trigger();
     menu->close();
     pump();
+#ifdef Q_OS_WIN
+    require(stored.enabled() && !window("floatingToolbarIconWindow") &&
+                !window("floatingToolbarWindow"),
+            "Close releases desktop surfaces without persisting the temporary dismissal");
+#else
     require(!stored.enabled() && !window("floatingToolbarIconWindow") &&
                 !window("floatingToolbarWindow"),
             "Close persists off and releases desktop surfaces");
+#endif
     auto* poll = controller.findChild<QTimer*>(QStringLiteral("floatingToolbarFullscreenTimer"));
     require(poll && !poll->isActive(), "disabled fullscreen polling stops");
     const auto placement = stored.placement();
+#ifdef Q_OS_WIN
+    require(controller.restoreAfterDismissal(), "a relaunch restores the closed toolbar");
+#else
     stored.setEnabled(true);
+#endif
     pump();
     require(stored.toolbarMode() && stored.placement() == placement &&
                 window("floatingToolbarWindow")->isVisible(),
@@ -2095,6 +2159,9 @@ int main(int argc, char** argv) {
         verifyImageDrops();
     } else if (app.arguments().contains(QStringLiteral("--icon-activation-only"))) {
         verifyIconActivation();
+#ifdef Q_OS_WIN
+        verifyWindowsIconRelaunch();
+#endif
     } else if (app.arguments().contains(QStringLiteral("--feedback-ownership-only"))) {
         verifyFeedbackOwnership();
     } else {
@@ -2102,6 +2169,7 @@ int main(int argc, char** argv) {
 #ifdef Q_OS_WIN
         verifyClickMenuContents();
         verifyClickMenuPlacementRestore();
+        verifyWindowsIconRelaunch();
 #endif
         verifyFeedbackOwnership();
         verifyOpacity();
