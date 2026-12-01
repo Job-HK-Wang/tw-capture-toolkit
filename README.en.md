@@ -28,6 +28,8 @@ For one-click launch, place the extracted portable build in a permanent folder. 
 
 Portable packages built from the current source also include `Create-StartMenuShortcut.ps1`. Run `.\Create-StartMenuShortcut.ps1` from the extracted folder to create the shortcut. [Microsoft's taskbar instructions](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows)
 
+You can also create a shortcut to `SnowShot-翻譯版.exe` in File Explorer and place it in `shell:Programs`. Use Windows Search to pin the shortcut.
+
 ### Common tasks
 
 | To | Do this |

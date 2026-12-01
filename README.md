@@ -27,6 +27,8 @@ TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/
 
 從目前原始碼建置的可攜包也附有 `Create-StartMenuShortcut.ps1`。在可攜包根目錄執行 `.\Create-StartMenuShortcut.ps1` 即可建立捷徑。 [Microsoft 工作列操作說明](https://support.microsoft.com/zh-tw/windows/experience/personalization/customize-the-taskbar-in-windows)
 
+也可在檔案總管建立指向 `SnowShot-翻譯版.exe` 的捷徑，並把捷徑放入 `shell:Programs`。接著即可從 Windows 搜尋釘選。
+
 ## 功能與操作
 
 | 想做的事 | 操作 |
