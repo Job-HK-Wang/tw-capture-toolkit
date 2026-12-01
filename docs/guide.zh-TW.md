@@ -4,7 +4,7 @@
 
 想把畫面上的資訊保存下來？先用雪花選單截圖，加上箭頭和序號，再選擇儲存或貼到其他程式。這份指南用虛構的單車社活動公告，示範從截圖到錄影的操作。
 
-[觀看介紹影片](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[在 YouTube 觀看介紹影片](https://youtu.be/-RM0W2QL6fE) · [下載 MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 - [開始使用](#開始使用)
 - [擷取、標註與儲存](#擷取標註與儲存)

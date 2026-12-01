@@ -17,9 +17,9 @@ TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/
 
 ### 介紹影片與圖文說明書
 
-[![觀看 TW Capture Toolkit 繁體中文介紹影片](docs/images/guide/video-cover-zh-TW.png)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4)
+[![在 YouTube 觀看 TW Capture Toolkit 繁體中文介紹影片](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
 
-[線上圖文說明書](docs/guide.zh-TW.md) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[下載 MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [線上圖文說明書](docs/guide.zh-TW.md) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 ### 浮動工具列與工作列捷徑
 

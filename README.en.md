@@ -18,9 +18,9 @@ The first launch uses Traditional Chinese. To switch to English, open **程式�
 
 ### Video and illustrated guide
 
-[![Watch the TW Capture Toolkit introduction in Taiwan Mandarin](docs/images/guide/video-cover-zh-TW.png)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4)
+[![Watch the TW Capture Toolkit introduction in Taiwan Mandarin on YouTube](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
 
-[Read the illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Download the A4 PDF (Traditional Chinese)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[Download the MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [Read the illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Download the A4 PDF (Traditional Chinese)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 ### Floating toolbar and Windows taskbar shortcut
 
