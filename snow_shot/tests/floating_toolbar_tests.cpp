@@ -115,9 +115,14 @@ adqt::widgets::AdContextMenu* context(QWidget* target) {
 }
 void verifySettings() {
     const storage::FloatingToolbarSettings stored;
-    require(!stored.enabled() && !stored.toolbarMode() && stored.hideInFullscreen() &&
-                stored.hideDuringCapture() && stored.opacity() == 50,
-            "initial floating toolbar preferences");
+#ifdef Q_OS_WIN
+    require(stored.enabled() && stored.toolbarMode(),
+            "Windows opens the floating toolbar in toolbar mode by default");
+#else
+    require(!stored.enabled() && !stored.toolbarMode(), "initial floating toolbar mode");
+#endif
+    require(stored.hideInFullscreen() && stored.hideDuringCapture() && stored.opacity() == 50,
+            "initial floating toolbar visibility preferences");
     const auto defaults = storage::defaultFloatingToolbarLayout();
     require(storage::ScreenshotToolbarSettings().layout(
                 storage::ScreenshotToolbarLayoutKind::FloatingTools) == defaults,
@@ -208,13 +213,20 @@ void verifySettings() {
     storage::ConfigurationStore imported(exportPath, true, true);
     require(imported.value(QStringLiteral("floating_toolbar/opacity")).toInt() == 75,
             "toolbar opacity survives configuration reload");
-    require(
-        session.applySwitchValue(settings::SettingsSwitchBinding::FloatingToolbarEnabled, true) &&
-            stored.enabled(),
-        "settings runtime writes visibility");
+    const bool defaultEnabled =
+        storage::ConfigurationSchema::defaultValue(QStringLiteral("floating_toolbar/enabled"))
+            .toBool();
+    const bool defaultToolbarMode =
+        storage::ConfigurationSchema::defaultValue(QStringLiteral("floating_toolbar/mode"))
+            .toString() == QStringLiteral("toolbar");
+    require(session.applySwitchValue(settings::SettingsSwitchBinding::FloatingToolbarEnabled,
+                                     !defaultEnabled) &&
+                stored.enabled() != defaultEnabled,
+            "settings runtime writes visibility");
+    require(stored.setToolbarMode(!defaultToolbarMode), "change the toolbar mode before reset");
     require(backend.resetSection(settings::SettingsSectionReset::FloatingToolbar) &&
-                !stored.enabled(),
-            "the unified toolbar reset turns the toolbar off");
+                stored.enabled() == defaultEnabled && stored.toolbarMode() == defaultToolbarMode,
+            "the unified toolbar reset restores the default visibility and mode");
     require(stored.opacity() == 50, "interface section reset restores default toolbar opacity");
     require(storage::ScreenshotToolbarSettings().layout(
                 storage::ScreenshotToolbarLayoutKind::FloatingTools) == defaults,

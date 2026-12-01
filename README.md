@@ -15,6 +15,18 @@ TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/
 3. 點桌面雪花，在「桌面功能」與「繪圖工具」兩個分頁切換。想變更快捷鍵、介面或翻譯設定，可從選單底部開啟「程式設定」。切換語系時，前往「一般」→「語言」。
 4. 首次啟動會將設定寫入 `bin/portable/config.json`，預設臺灣繁體中文（`zh_TW`）與手動檢查更新。遠端 MCP 預設停用，翻譯服務用的兩把金鑰在本機產生。
 
+### 浮動工具列與工作列捷徑
+
+從目前原始碼建置的 Windows 版，首次啟動會直接顯示半透明浮動工具列。對浮動工具列按右鍵並選「工具列模式」，即可切換為雪花圖示，使用下方的全功能選單操作。既有使用者所選的模式會保留。上方的 `v1.6.5-public.4` 發行包預設顯示雪花，若要展開常駐工具列，請對雪花按右鍵並選「圖示模式」。
+
+要從 Windows 工作列一鍵啟動，先把可攜版放在固定資料夾。在 Windows PowerShell 執行下方指令以建立開始功能表捷徑，再搜尋 **TW Capture Toolkit**，按右鍵選「釘選到工作列」。捷徑會開啟支援翻譯的啟動器。移動可攜版後，請重新建立捷徑並釘選。
+
+```powershell
+& '.\portable-public\Create-StartMenuShortcut.ps1' -PortableDirectory 'C:\Apps\TW Capture Toolkit'
+```
+
+從目前原始碼建置的可攜包也附有 `Create-StartMenuShortcut.ps1`。在可攜包根目錄執行 `.\Create-StartMenuShortcut.ps1` 即可建立捷徑。 [Microsoft 工作列操作說明](https://support.microsoft.com/zh-tw/windows/experience/personalization/customize-the-taskbar-in-windows)
+
 ## 功能與操作
 
 | 想做的事 | 操作 |
@@ -53,7 +65,7 @@ TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/
 | 項目 | 上游 `v1.6.5_snow-shot` | 本改版 |
 | --- | --- | --- |
 | 介面與更新 | 依上游設定及系統語系 | 預設臺灣繁體中文、手動檢查更新 |
-| 桌面入口 | 既有浮動工具列 | 預設啟用半透明雪花，單擊開啟全功能選單 |
+| 桌面入口 | 既有浮動工具列 | 目前原始碼預設顯示半透明浮動工具列，`v1.6.5-public.4` 預設為全功能雪花選單 |
 | 線條與箭頭 | 既有直線、曲線與直角折線樣式 | 線身任意處拉彎，可放開滑鼠續畫自由折線 |
 | 蓋章與浮水印 | 既有文字浮水印 | 文字與圖片章、單枚與平鋪、本機自動去背及範本庫 |
 | 翻譯 | 設定第三方翻譯服務 | 自含啟動器，預設 Google 翻譯網頁，可切換本機 Ollama |

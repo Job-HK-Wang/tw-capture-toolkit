@@ -37,6 +37,7 @@ def validate_archive(archive, output):
     manifest = read_config(root / "snow-shot-installation.json")
     assert manifest["version"] == VERSION, f"Unexpected version: {manifest['version']}"
     inventory = {entry["path"]: entry for entry in manifest["files"]}
+    assert "Create-StartMenuShortcut.ps1" in inventory
     actual = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
     assert set(inventory) == actual - {"snow-shot-installation.json"}
     for name, entry in inventory.items():
@@ -101,7 +102,7 @@ def test_launch(root, real_ollama):
     trace = root.parent / "dotnet-host.log"
     environment = {k: v for k, v in os.environ.items() if not k.upper().startswith("DOTNET_ROOT")}
     environment.update(DOTNET_HOST_TRACE="1", DOTNET_HOST_TRACEFILE=str(trace))
-    process = subprocess.Popen([str(root / LAUNCHER), "--autostart", f"--e2e-instance-id=github-{uuid.uuid4().hex}"],
+    process = subprocess.Popen([str(root / LAUNCHER)],
                                cwd=root, env=environment, creationflags=subprocess.CREATE_NO_WINDOW)
     try:
         for _ in range(75):
@@ -120,7 +121,7 @@ def test_launch(root, real_ollama):
         assert result["interface"]["language"] == "zh_TW", f"Unexpected locale: {result['interface']['language']}"
         assert result["updates"]["mode"] == "manual", f"Unexpected update mode: {result['updates']['mode']}"
         launcher = result["floating_toolbar"]
-        assert launcher["enabled"] and launcher["mode"] == "icon" and launcher["opacity"] == 50
+        assert launcher["enabled"] and launcher["mode"] == "toolbar" and launcher["opacity"] == 50
         assert launcher["hide_during_capture"] and not result["mcp"]["enabled"]
         google, ollama = result["api_configuration"]["text_translation"]
         assert result["screenshot_translation"]["model"] == f"translation:{google['id']}"

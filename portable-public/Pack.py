@@ -158,6 +158,8 @@ def pack(payload, translation, main, ocr, dotnet, output, native_payload, paragr
             file_copy(dotnet / notice, package / "share/dotnet" / notice)
         (package / "bin/__data_directory").write_bytes(b"portable")
         file_copy(Path(__file__).with_name("README-PORTABLE.zh-TW.md"), package / "README.zh-TW.md")
+        shortcut_script = Path(__file__).with_name("Create-StartMenuShortcut.ps1")
+        file_copy(shortcut_script, package / shortcut_script.name)
 
         files = [
             {"path": path.relative_to(package).as_posix(), "size": path.stat().st_size, "sha256": sha256(path)}

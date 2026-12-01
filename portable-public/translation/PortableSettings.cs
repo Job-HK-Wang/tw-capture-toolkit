@@ -31,7 +31,7 @@ internal sealed class PortableSettings
         Section(document, "updates")["mode"] ??= "manual";
         var launcher = Section(document, "floating_toolbar");
         launcher["enabled"] ??= true;
-        launcher["mode"] ??= "icon";
+        launcher["mode"] ??= "toolbar";
         launcher["opacity"] ??= 50;
         launcher["hide_during_capture"] ??= true;
         var translation = Section(document, "screenshot_translation");

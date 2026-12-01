@@ -1,10 +1,12 @@
 #include "snow_shot/app/singleinstancecoordinator.h"
 #include "snow_shot/app/distribution.h"
+#include "snow_shot/app/edition.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -32,6 +34,18 @@ QString instanceIdentity() {
                            QCoreApplication::applicationName();
     if (distribution::isStoreManaged())
         identityText += u'|' + distribution::installationIdentity();
+#ifdef Q_OS_WIN
+    // A portable launcher and its translation service belong to the same extracted copy.
+    // Keep another copy of Snow Shot from accepting its shortcut launch.
+    const QDir executableDirectory(QCoreApplication::applicationDirPath());
+    QFile marker(executableDirectory.filePath(edition::portableMarkerName()));
+    if (marker.open(QIODevice::ReadOnly) && marker.read(64).trimmed() == QByteArrayLiteral("portable") &&
+        marker.atEnd()) {
+        const QString portablePath = executableDirectory.canonicalPath();
+        if (!portablePath.isEmpty())
+            identityText += u'|' + portablePath.toCaseFolded();
+    }
+#endif
     const QByteArray identity = identityText.toUtf8();
     return QString::fromLatin1(
         QCryptographicHash::hash(identity, QCryptographicHash::Sha256).toHex().left(24));

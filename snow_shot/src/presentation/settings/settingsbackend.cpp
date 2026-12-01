@@ -3072,7 +3072,8 @@ SettingsResetResult BuiltInSettingsBackend::resetSectionWithResults(SettingsSect
         });
     case SettingsSectionReset::FloatingToolbar:
         return resetValues({
-            {QStringLiteral("floating_toolbar/enabled"), false},
+            {QStringLiteral("floating_toolbar/enabled"),
+             resetConfiguration.defaultValue(QStringLiteral("floating_toolbar/enabled"))},
             {QStringLiteral("floating_toolbar/mode"),
              resetConfiguration.defaultValue(QStringLiteral("floating_toolbar/mode"))},
             {QStringLiteral("floating_toolbar/drop_behavior"),
