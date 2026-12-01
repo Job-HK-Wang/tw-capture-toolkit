@@ -2,7 +2,7 @@
 
 **Unofficial Snow Shot derivative for Windows x64**
 
-[臺灣繁體中文](README.md) · **English** · [Download v1.6.5-public.4](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4)
+[臺灣繁體中文](README.md) · **English** · [Download v1.6.5-public.4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4)
 
 Based on [Snow Shot `v1.6.5_snow-shot` by mg-chao](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). The upstream commit is [95b7074](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f). This repository publishes its own portable builds. See the [original upstream README](README.upstream.md) and [upstream Releases](https://github.com/mg-chao/snow-shot/releases).
 
@@ -10,7 +10,7 @@ Capture and annotate screenshots, edit existing images, record the screen, and e
 
 ## Quick start
 
-1. From [this project's Releases](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4), download `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
+1. From [this project's Releases](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4), download `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
 2. Extract the entire ZIP into a writable folder, then open `SnowShot-翻譯版.exe`. The launcher bundles the .NET and ASP.NET Core runtimes.
 3. Click the floating snowflake. Select a task in **Desktop actions**, start a capture with a tool in **Drawing tools**, or open **Settings** at the bottom.
 
@@ -191,7 +191,7 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
 
 ## Release files and licenses
 
-The [v1.6.5-public.4 release](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4) provides these files and `SHA256SUMS.txt`.
+The [v1.6.5-public.4 release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4) provides these files and `SHA256SUMS.txt`.
 
 | File | Contents |
 | --- | --- |
