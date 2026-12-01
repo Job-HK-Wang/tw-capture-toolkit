@@ -1,6 +1,6 @@
-# Snow Shot 1.6.5-public.4 臺灣繁中非官方改版（建置與稽核筆記）
+# TW Capture Toolkit 建置與稽核筆記
 
-> 完整特色介紹、操作速查與上游差異比較表請見主文件 [README.md](README.md)；本改版的英文版見 [README.en.md](README.en.md)，上游英文原始說明見 [README.upstream.md](README.upstream.md)。
+> 下載、使用方式、改版特色與上游差異請見主文件 [README.md](README.md)；本改版的英文版見 [README.en.md](README.en.md)，上游英文原始說明見 [README.upstream.md](README.upstream.md)。
 
 以 [mg-chao / Snow Shot](https://github.com/mg-chao/snow-shot) `v1.6.5_snow-shot` 為基礎，單一版本設定集中於 [portable-public/release-meta.json](portable-public/release-meta.json)。
 

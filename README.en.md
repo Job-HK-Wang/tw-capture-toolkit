@@ -1,81 +1,83 @@
-# Snow Shot 1.6.5-public.4 · Unofficial Windows x64 portable build
+# TW Capture Toolkit
 
-[繁體中文](README.md) · **English** · [Upstream README](README.upstream.md)
+**Unofficial Snow Shot derivative for Windows x64**
 
-Snow Shot captures the desktop and lets you annotate screenshots or edit existing images. This unofficial build is based on [mg-chao’s Snow Shot `v1.6.5_snow-shot`](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). It defaults to Traditional Chinese (Taiwan) and adds a floating desktop launcher, improved drawing and stamping, offline Windows OCR, and two translation modes. The original upstream documentation is preserved in [README.upstream.md](README.upstream.md).
+[臺灣繁體中文](README.md) · **English** · [Download v1.6.5-public.4](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4)
 
-> [!IMPORTANT]
-> The `1.6.5-public.4` artifacts are release candidates for local review. The portable build includes a newly synthesized shutter sound and offline Windows text recognition. Smart paragraph grouping requires a compatible model supplied by the user.
+Based on [Snow Shot `v1.6.5_snow-shot` by mg-chao](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). The upstream commit is [95b7074](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f). This repository publishes its own portable builds. See the [original upstream README](README.upstream.md) and [upstream Releases](https://github.com/mg-chao/snow-shot/releases).
+
+Capture and annotate screenshots, edit existing images, record the screen, and extract text on Windows. This derivative adds Traditional Chinese for Taiwan by default, flexible lines and arrows, reusable stamps and watermarks, and a choice of Google Translate in your browser or local Ollama.
 
 ## Quick start
 
-1. Extract the entire Windows x64 portable ZIP to a writable folder.
-2. Open `SnowShot-翻譯版.exe`. On first launch, it creates `bin/portable/config.json` and sets Traditional Chinese (Taiwan), manual update checks, and the floating snowflake launcher as defaults. It disables remote MCP and generates separate 32-byte random bearer tokens for the two translation endpoints on a random loopback port.
-3. Click the snowflake and choose **Screenshot** to capture and annotate. To edit existing images, select them in File Explorer and choose **Edit selected images** from the snowflake menu. Both toolbars provide lines, arrows, and stamps.
-4. Choose the translation mode before translating sensitive text. The default Google Translate mode sends the selected text to Google through your browser. Choose **Ollama** for local-only translation with an installed local model.
+1. From [this project's Releases](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4), download `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
+2. Extract the entire ZIP into a writable folder, then open `SnowShot-翻譯版.exe`. The launcher bundles the .NET and ASP.NET Core runtimes.
+3. Click the floating snowflake. Select a task in **Desktop actions**, start a capture with a tool in **Drawing tools**, or open **Settings** at the bottom.
 
-The launcher includes .NET and ASP.NET Core 10.0.15 in `bin/translation/`. It can run without a separate .NET installation.
+The first launch uses Traditional Chinese. To switch to English, open **程式設定 → 一般 → 語言** from the snowflake menu and select **English**.
 
-## Features
+### Common tasks
 
-### Floating desktop launcher
-
-The snowflake rests at 50% opacity and becomes fully opaque on hover. Drag it to reposition it. Snow Shot remembers where you leave it and opens the menu toward available screen space.
-
-| Action | What happens |
+| To | Do this |
 | --- | --- |
-| Click the snowflake | Opens the **Desktop actions** and **Drawing tools** tabs, with a **Settings** button at the bottom. |
-| Click the snowflake again, click outside, or press `Esc` | Closes the menu and restores the floating button. |
-| Choose an item | Closes the menu and runs a desktop action, starts a capture with the selected drawing tool, or opens Settings. |
-| Start a capture | Temporarily hides the launcher and its menu, then restores the launcher after capture. |
+| Capture and annotate | Choose **Screenshot**, drag over a region, then add a shape, arrow, text, or highlight from the toolbar. Choose **Copy to clipboard** or **Save as file** to use the result. |
+| Capture a long page | Choose **Scrolling screenshot**, select a scrollable region, and scroll through the content. Review the stitched preview before copying or saving. |
+| Pin a reference | Choose **Pin to screen** and select a region to keep the capture above other windows. |
+| Extract text from an image on screen | Choose **Text recognition**, select the region with text, then copy from the recognition result. Available languages depend on the Windows OCR language support installed on your device. |
+| Translate text on screen | Choose **Text translation** and select the region with text. Use **Translation settings** to choose the **Translation service** and target language. The default Google service opens your browser and sends the selected text to Google. |
+| Record the screen | Choose **Screen recording**, select the area, then use **Start recording** and **Stop recording**. |
+| Edit, stitch, or split existing images | Select files in File Explorer first, then choose **Edit selected images**, **Stitch selected images**, or **Split selected images** from the snowflake menu. |
 
-The Full edition provides **18 desktop actions**. The ten visible by default are Screenshot, Run after a delay, Pin to screen, LaTeX formula recognition, Barcode recognition, Table recognition, Text translation, Screen recording, Scrolling screenshot, and Text recognition. The other eight are Save as file, Convert to Markdown, Convert to HTML, Screenshot history, Full-screen canvas, Stitch selected images, Split selected images, and Edit selected images.
+Other actions include delayed capture, screenshot history, QR and barcode recognition, LaTeX formula recognition, table recognition, Markdown and HTML conversion, and a full-screen canvas. Availability and data handling for advanced recognition or conversion depend on the services you configure.
 
-The **18 drawing tools** are Select elements, Shape, Speech bubble, Arrow, Distance annotation, Angle annotation, Bracket annotation, Line, Brush, Highlight, Spotlight, Magnifier, Text, Sequence number, Filter, Eraser, Watermark, and Stamp. Free polylines and saved stamp presets are available in the relevant tool options.
+## Features of this build
 
-### Curved lines and arrows, free polylines
+### Floating launcher and portable settings
 
-- With the **Line** or **Arrow** tool active, drag an existing segment from any point to bend it into a smooth curve. The endpoints stay fixed. Drag elsewhere to add another bend or adjust an existing control point. With **Select elements** active, dragging the segment moves the whole object. Press `Ctrl+Z` to undo a bend.
-- To draw a free polyline or a free polyline arrow, select the polyline style, drag the first segment, and release the mouse. Click to add vertices in any direction. Double-click to finish or right-click to finish at the last placed vertex.
+The Full edition includes **18 desktop actions** and **18 drawing tools**. The snowflake uses 50% opacity until you hover, remembers where you drag it, and temporarily hides during capture. Click again, click outside, or press `Esc` to close its menu.
 
-### Stamps, local background removal, and tiled watermarks
+On first launch the app creates `bin/portable/config.json`, defaults to Traditional Chinese (Taiwan) and manual update checks, and leaves remote MCP disabled. The translation launcher generates separate local credentials for its two loopback endpoints.
 
-- **Single stamps.** Preview a stamp under the pointer and click to place it. Each placement can be undone separately with `Ctrl+Z`. Use **Select elements** to move, resize proportionally, rotate, or delete a stamp.
-- **Tiled watermarks.** Fill the selected capture region or the entire image in the editor. Set size, opacity, rotation, and spacing. After selecting **Apply**, you can still edit, remove, or undo the watermark as a layer.
-- **Text and images.** Customize the text, font, and color, or import a local PNG, JPEG, or WebP. A border is optional for both.
-- **Automatic background removal.** Runs locally, preserves existing transparency, and can remove white or solid-color backgrounds from opaque images. It preserves enclosed holes and semitransparent edges. You can switch to the original image. When the background cannot be identified reliably, the tool keeps the original and displays a notice.
-- **Presets.** Save text, images, borders, and layout settings under a name. The portable build stores presets and copies of their images under `bin/portable/stamps/`, so the original image files can move independently. You can edit, rename, or delete the presets.
+### Bend lines and draw free polylines
 
-### Windows OCR and paragraph grouping
+- With **Line** or **Arrow** active, drag anywhere on an existing segment to bend it while keeping its endpoints fixed. Drag another part of the line to add a bend or move a control point. Use **Select elements** to move the whole object, or `Ctrl+Z` to undo a bend.
+- Choose **Free polyline** or **Free polyline arrow**, drag the first segment, and release the mouse. Click to add points in any direction. Double-click to finish, or right-click to finish at the last placed point.
 
-The rebuilt Windows OCR adapter (`WindowsOcr.exe`) recognizes text locally through `Windows.Media.Ocr`, using the OCR languages available on the Windows system. The separate `snow-paragraph-layout.exe` helper can group results into paragraphs locally with an optional `line2para` model. Without that model, Windows OCR still returns the original recognized lines. The package also includes the PP-OCRv6 Small compatibility assets.
+### Stamp images and add tiled watermarks
 
-The OCR runtime manifest uses an offline placeholder URL. If the runtime is missing or damaged, Snow Shot reports the problem and leaves it for local repair.
+Open the **Stamp** tool while annotating a capture or editing an image. Choose **Text** to set the content, font, and color, or **Image** to import a local PNG, JPEG, or WebP. Both styles support an optional border.
 
-#### Optional paragraph model
+- With **Single stamp**, preview the stamp under the pointer and click to place it. Use **Select elements** to move, resize proportionally, rotate, or delete it.
+- With **Tiled watermark**, set size, opacity, angle, and spacing, then click **Apply** to fill the capture region or the entire image in the editor. Use **Edit applied watermark** or **Remove** to adjust or remove the layer.
+- For image stamps, **Auto remove background** processes white or solid-color backgrounds locally while preserving existing transparency, holes, and semitransparent edges. When the background is ambiguous, the app keeps the original image and shows a notice.
+- Use **Save as a new stamp** to reuse text or image settings later. Presets and copies of their images are stored in `bin/portable/stamps/`.
 
-To use smart paragraph grouping, place a lawfully obtained, matching model at the following path in the extracted portable folder. The application checks the local file size and SHA-256. If the model is unavailable or fails validation, the original OCR lines remain available. The portable build never downloads this model automatically.
+### Windows OCR and optional paragraph grouping
+
+The rebuilt Windows OCR adapter (`WindowsOcr.exe`) recognizes text locally through `Windows.Media.Ocr` using the installed Windows OCR languages. The separate `snow-paragraph-layout.exe` helper uses an optional `line2para` model to group the results into paragraphs. The package also includes the PP-OCRv6 Small compatibility assets.
+
+To enable paragraph grouping, place a lawfully obtained, matching model at the path below in the extracted portable folder. The application checks the local file size and SHA-256. If the model is missing or fails verification, the original OCR lines remain available. Model installation is manual.
 
 `bin/assets/ocr/models/line2para-1-2-956253e/line2para_1_2-epoch12-signed-1.625.onnx`
 
 ### Translation and where your text goes
 
-| Mode | Text destination |
+| Service | Data flow and prerequisites |
 | --- | --- |
-| **Google Translate (default)** | The launcher opens Google Translate in your default browser and passes it the selected text. No Google API key is required. Longer selections open a single-use local page with links that send the text to Google in chunks. |
-| **Ollama (local)** | The launcher connects only to `http://127.0.0.1:11434/`. The default is `mistral:latest`. Proxy use and redirects are disabled. Cloud model tags are rejected. If Ollama is unavailable or translation fails, the app returns a local Traditional Chinese error and keeps the text off Google. |
+| **Google Translate (browser)** (`Google 翻譯（網頁）`, default) | The launcher opens Google Translate in your default browser with the text to translate. No Google API key is required. Longer selections open a single-use local page whose segment links send text to Google when opened. |
+| **Ollama (local)** (`Ollama（本機翻譯）`) | Start Ollama with a local model, then select this service in **Translation settings** before translating. The launcher sends text only to `http://127.0.0.1:11434/` and defaults to `mistral:latest`. If Ollama is unavailable or translation fails, the app shows a local error and keeps the text on your device. |
 
-## Comparison with upstream 1.6.5
+## Differences from upstream 1.6.5
 
-| Area | Upstream Snow Shot 1.6.5 | Unofficial Windows x64 portable build |
+| Area | Upstream Snow Shot 1.6.5 | TW Capture Toolkit |
 | --- | --- | --- |
 | Language and updates | Upstream settings and system language | Traditional Chinese (Taiwan), manual update checks, and a separate portable data directory |
-| Desktop launcher | Optional floating toolbar | Enabled by default as a half-transparent snowflake with 18 desktop actions, 18 drawing tools, and Settings |
-| Lines and arrows | Straight-line drawing and existing control-point editing | Drag anywhere on a line or arrow to bend it. Add free polyline segments after releasing the mouse. |
+| Desktop launcher | Optional floating toolbar | Enabled by default as a half-transparent snowflake with desktop actions, drawing tools, and Settings |
+| Lines and arrows | Straight-line drawing and existing control-point editing | Drag anywhere on a line or arrow to bend it and continue free polyline segments after releasing the mouse |
 | Stamps and watermarks | Text watermark | Text and image stamps, local image background removal, tiled watermark layers, and portable presets |
 | Translation | User-configured third-party translation APIs | Self-contained .NET launcher with Google Translate in the browser and local Ollama |
-| Windows OCR | Prebuilt `snow-ocr-process` runtime | Rebuilt Windows OCR adapter and optional local paragraph grouping, with OCR runtime downloads disabled |
-| Release verification | Upstream release workflow | Build machine path stripping, fixture interface disabled in the production executable, and bundled license, linker map, and PE import evidence |
+| Windows OCR | Prebuilt `snow-ocr-process` runtime | Rebuilt Windows OCR adapter and optional local paragraph grouping |
+| Release verification | Upstream release workflow | Corresponding source, bundled notices, static-linking and PE import evidence, and SHA-256 for the three release ZIPs |
 
 ## Build and verification
 
@@ -83,7 +85,7 @@ To use smart paragraph grouping, place a lawfully obtained, matching model at th
 
 Use an x64 Visual Studio Developer PowerShell and have the following tools and inputs available.
 
-- An x64 MSVC toolchain, a Windows 10 or 11 SDK, and .NET Framework 4.8 reference assemblies. This portable candidate was built with Visual Studio 2022 MSVC 14.44.
+- An x64 MSVC toolchain, a Windows 10 or 11 SDK, and .NET Framework 4.8 reference assemblies. This portable release was built with Visual Studio 2022 MSVC 14.44.
 - Python 3.12 or later, plus Pillow for the verification script. CMake 4.2 or later and Ninja.
 - Stable Rust as specified in [scripts/build-toolchain.json](scripts/build-toolchain.json) and `nightly-2026-09-08-x86_64-pc-windows-msvc` for the paragraph layout component.
 - LLVM with `libclang.dll` and a .NET 10 SDK that can publish the .NET and ASP.NET Core runtime version in [portable-public/release-meta.json](portable-public/release-meta.json).
@@ -189,7 +191,7 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
 
 ## Release files and licenses
 
-A release of `1.6.5-public.4` would pair these files with `SHA256SUMS.txt`.
+The [v1.6.5-public.4 release](https://github.com/Job-HK-Wang/snow-shot/releases/tag/v1.6.5-public.4) provides these files and `SHA256SUMS.txt`.
 
 | File | Contents |
 | --- | --- |
