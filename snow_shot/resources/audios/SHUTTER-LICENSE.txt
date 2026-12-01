@@ -1,0 +1,10 @@
+Snow Shot portable shutter sound
+File: camera_shutter.mp3
+SPDX-License-Identifier: CC0-1.0
+
+This original synthesized audio is dedicated to the public domain under
+CC0 1.0 Universal. It contains no recordings or third-party audio samples.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The audio can be recreated with generate_camera_shutter.py and FFmpeg
+with libmp3lame. The generator is licensed under GPL-3.0-or-later.

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Remove="tests/**/*.cs" />
+    <InternalsVisibleTo Include="Translation.Check" />
+  </ItemGroup>
+  <Target Name="CreatePortableLauncher" AfterTargets="Publish"
+          Condition="'$(PortableLauncherPath)' != '' and '$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'true'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(PortableLauncherPath)"
+                   AppBinaryName="bin\translation\Translation.dll"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
+</Project>

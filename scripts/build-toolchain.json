@@ -1,0 +1,5 @@
+{
+  "msvcToolsetMinimum": "14.44",
+  "msvcCompilerMinimum": "19.44",
+  "rustMinimum": "1.97.1"
+}

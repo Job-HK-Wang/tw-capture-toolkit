@@ -1,0 +1,11 @@
+--- a/cmake/OpenCVUtils.cmake
++++ b/cmake/OpenCVUtils.cmake
+@@ -949,6 +949,8 @@
+ set(OPENCV_BUILD_INFO_STR "" CACHE INTERNAL "")
+ function(ocv_output_status msg)
+   message(STATUS "${msg}")
++  string(REGEX REPLACE "\"/d1trimfile:[^\"]*\"" "\"/d1trimfile:<path>\"" msg "${msg}")
++  string(REGEX REPLACE "[A-Za-z]:[/\\\\][^ \t\r\n;\"]*" "<path>" msg "${msg}")
+   string(REPLACE "\\" "\\\\" msg "${msg}")
+   string(REPLACE "\"" "\\\"" msg "${msg}")
+   string(REGEX REPLACE "^\n+|\n+$" "" msg "${msg}")

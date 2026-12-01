@@ -1,0 +1,7 @@
+{
+  "upstream_version": "1.6.5",
+  "release_version": "1.6.5-public.4",
+  "package_base": "SnowShot-1.6.5-zh-TW-public.4",
+  "runtime_version": "10.0.15",
+  "ocr_runtime_version": "1.5.1"
+}
