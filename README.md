@@ -15,6 +15,12 @@ TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/
 3. 點桌面雪花，在「桌面功能」與「繪圖工具」兩個分頁切換。想變更快捷鍵、介面或翻譯設定，可從選單底部開啟「程式設定」。切換語系時，前往「一般」→「語言」。
 4. 首次啟動會將設定寫入 `bin/portable/config.json`，預設臺灣繁體中文（`zh_TW`）與手動檢查更新。遠端 MCP 預設停用，翻譯服務用的兩把金鑰在本機產生。
 
+### 介紹影片與圖文說明書
+
+[![觀看 TW Capture Toolkit 繁體中文介紹影片](docs/images/guide/video-cover-zh-TW.png)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4)
+
+[線上圖文說明書](docs/guide.zh-TW.md) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+
 ### 浮動工具列與工作列捷徑
 
 Windows 版首次啟動預設顯示半透明懸浮雪花圖示，單點即可開啟全功能選單。若要改用常駐浮動工具列，請對雪花按右鍵並選「圖示模式」。程式會記住偏好，下次啟動仍使用選定的模式。

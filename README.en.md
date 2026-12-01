@@ -16,6 +16,12 @@ Capture and annotate screenshots, edit existing images, record the screen, and e
 
 The first launch uses Traditional Chinese. To switch to English, open **程式設定 → 一般 → 語言** from the snowflake menu and select **English**.
 
+### Video and illustrated guide
+
+[![Watch the TW Capture Toolkit introduction in Taiwan Mandarin](docs/images/guide/video-cover-zh-TW.png)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4)
+
+[Read the illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Download the A4 PDF (Traditional Chinese)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+
 ### Floating toolbar and Windows taskbar shortcut
 
 On Windows, the app starts with a semi-transparent floating snowflake. Click once to open the full menu. To switch to the persistent floating toolbar, right-click the snowflake and select **Icon mode**. The app remembers your choice for subsequent launches.
