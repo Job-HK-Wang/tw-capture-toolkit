@@ -138,7 +138,7 @@ void installedApplicationIconPreservesItsGreenTaskbarBorder() {
 }
 
 #ifdef Q_OS_WIN
-void executableIconResourcePreservesItsGreenTaskbarBorder() {
+void executableIconResourceShowsTheFloatingSnowflake() {
     HMODULE module = GetModuleHandleW(nullptr);
     require(module != nullptr, "application icon test could not resolve its module");
     for (const int size : {16, 32, 48}) {
@@ -147,8 +147,16 @@ void executableIconResourcePreservesItsGreenTaskbarBorder() {
         require(icon != nullptr, "Snow Shot executable did not contain its application icon");
         const QImage image = QImage::fromHICON(icon);
         DestroyIcon(icon);
-        require(!image.isNull() && containsGreenNearBorder(image),
-                "embedded Snow Shot application icon should preserve its green border");
+        require(!image.isNull(), "embedded Snow Shot application icon could not be decoded");
+        const QPointF center((image.width() - 1) * 0.5, (image.height() - 1) * 0.5);
+        for (const QPointF direction : {QPointF(0, -1), QPointF(0.866, -0.5),
+                                        QPointF(0.866, 0.5), QPointF(0, 1),
+                                        QPointF(-0.866, 0.5), QPointF(-0.866, -0.5)}) {
+            const QColor sample = image.pixelColor((center + direction * (size * 0.22)).toPoint());
+            require(sample.alpha() >= 180 && sample.blue() > sample.green() + 25 &&
+                        sample.blue() > sample.red() + 45,
+                    "embedded Snow Shot application icon must show all six blue snowflake arms");
+        }
     }
 }
 #endif
@@ -162,7 +170,7 @@ int main(int argc, char** argv) {
         titleBarIconDropsItsBackgroundAndFillsTheWhiteArea();
         installedApplicationIconPreservesItsGreenTaskbarBorder();
 #ifdef Q_OS_WIN
-        executableIconResourcePreservesItsGreenTaskbarBorder();
+        executableIconResourceShowsTheFloatingSnowflake();
 #endif
         return 0;
     } catch (const std::exception& error) {

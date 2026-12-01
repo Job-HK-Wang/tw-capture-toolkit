@@ -2289,6 +2289,8 @@ if(WIN32)
         resources/app-icon.ico
         "${CMAKE_CURRENT_BINARY_DIR}/generated/windows-app-resource.rc"
     )
+    set_property(SOURCE "${CMAKE_CURRENT_BINARY_DIR}/generated/windows-app-resource.rc"
+        APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/app-icon.ico")
 endif()
 
 target_compile_definitions(snow_shot PRIVATE
@@ -8780,6 +8782,8 @@ if(SNOW_SHOT_BUILD_TESTS)
             resources/app-icon.ico
             resources/windows-app-icon.rc
         )
+        set_property(SOURCE resources/windows-app-icon.rc
+            APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/app-icon.ico")
     endif()
     target_include_directories(snow-shot-application-icon-tests PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/include"
