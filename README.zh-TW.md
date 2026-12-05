@@ -6,7 +6,7 @@
 
 ## 啟動
 
-解壓 `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip` 後開啟 `SnowShot-翻譯版.exe`。首次啟動會於 `bin/portable` 建立臺灣繁中（`zh_TW`）、手動更新（`manual`）與 50% 不透明度桌面雪花選單設定，並產生本機翻譯服務專用隨機金鑰。
+從[最新版發行頁](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest)下載檔名以 `-windows-x64-portable.zip` 結尾的檔案。完整解壓縮後開啟 `SnowShot-翻譯版.exe`。首次啟動會於 `bin/portable` 建立臺灣繁中（`zh_TW`）、手動更新（`manual`）與 50% 不透明度桌面雪花選單設定，並產生本機翻譯服務專用隨機金鑰。
 
 - **Google 翻譯（預設）**：無須 API 金鑰，透過預設瀏覽器開啟 Google 翻譯網頁送出所選文字（超長內容改由本機一次性 `/read/{id}` 分段開啟）。
 - **Ollama 本機翻譯**：僅連線 `http://127.0.0.1:11434/`，預設模型 `mistral:latest`。Ollama 未就緒或模型不可用時，顯示繁體中文錯誤訊息，不會將文字轉送 Google。
@@ -34,7 +34,9 @@
     -LibClang C:/tools/llvm/bin -NativeOnly -BuildTests
 
 # 端到端驗收與相依稽核
-python -B ./portable-public/Test-Public.py C:/work/out/SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip --work-dir C:/work/test --real-ollama
+$meta = Get-Content ./portable-public/release-meta.json -Raw | ConvertFrom-Json
+$portable = Join-Path C:/work/out "$($meta.package_base)-windows-x64-portable.zip"
+python -B ./portable-public/Test-Public.py $portable --work-dir C:/work/test --real-ollama
 ```
 
 智慧段落功能需另備相符的選配本機模型。一般 Windows 離線 OCR 可直接使用。模型路徑與操作見[主文件](README.md)。
