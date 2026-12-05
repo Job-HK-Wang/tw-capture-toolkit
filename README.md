@@ -4,6 +4,8 @@
 
 **臺灣繁體中文** · [English](README.en.md) · [下載 Windows x64 可攜版](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [改版紀錄](CHANGELOG.md)
 
+[![CI](https://github.com/Job-HK-Wang/tw-capture-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Job-HK-Wang/tw-capture-toolkit/actions/workflows/ci.yml)
+
 TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/snow-shot) 為基礎，沿用上游的截圖、標註、固定畫面、捲動截圖與螢幕錄製等功能。原始專案、作者與授權聲明見[上游 README 原文](README.upstream.md)及[授權資訊](LICENSE.md)。本版基於上游[標籤 `v1.6.5_snow-shot`](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot)，上游提交為 [`95b7074`](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f)。[上游 Releases](https://github.com/mg-chao/snow-shot/releases) 提供原版。
 
 此改版新增或調整半透明桌面雪花選單、線條拉彎與自由折線、圖文蓋章、Windows 內建離線 OCR，以及 Google 網頁與本機 Ollama 兩種翻譯方式。版本為 `1.6.5-public.5`，發行 ZIP 與啟動程式沿用 `SnowShot-…` 檔名。
