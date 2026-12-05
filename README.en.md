@@ -2,15 +2,19 @@
 
 **Unofficial Snow Shot derivative for Windows x64**
 
-[臺灣繁體中文](README.md) · **English** · [Download the Windows x64 portable build](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [Changelog](CHANGELOG.en.md)
+[臺灣繁體中文](README.md) · **English** · [Download the Windows x64 portable build](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [Illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Report an issue](https://github.com/Job-HK-Wang/tw-capture-toolkit/issues) · [Changelog](CHANGELOG.en.md)
 
-Based on [Snow Shot `v1.6.5_snow-shot` by mg-chao](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). The upstream commit is [95b7074](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f). This repository publishes its own portable builds. See the [original upstream README](README.upstream.md) and [upstream Releases](https://github.com/mg-chao/snow-shot/releases).
+Based on [Snow Shot `v1.6.5_snow-shot` by mg-chao](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot). The upstream commit is [95b7074](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f). This repository publishes its own portable builds. See the [original upstream README](README.upstream.md) and the [upstream releases](https://github.com/mg-chao/snow-shot/releases) for other platforms and installation methods.
 
 Capture and annotate screenshots, edit existing images, record the screen, and extract text on Windows. This derivative adds Traditional Chinese for Taiwan by default, flexible lines and arrows, reusable stamps and watermarks, and a choice of Google Translate in your browser or local Ollama.
 
+[![Desktop actions and drawing tools in the translucent snowflake menu](docs/images/guide/03-snowflake-menu.png)](docs/guide.zh-TW.md)
+
+Snowflake menu screenshot from `public.4`.
+
 ## Quick start
 
-1. From [this project's Releases](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest), download `SnowShot-1.6.5-zh-TW-public.5-windows-x64-portable.zip`. The `SnowShot` filenames identify the portable build described here.
+1. From the [latest release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest), choose the file whose name ends in `-windows-x64-portable.zip`. Use `SHA256SUMS.txt` from the same release to verify the download.
 2. Extract the entire ZIP into a writable folder, then open `SnowShot-翻譯版.exe`. The launcher bundles the .NET and ASP.NET Core runtimes.
 3. Click the floating snowflake. Select a task in **Desktop actions**, start a capture with a tool in **Drawing tools**, or open **Settings** at the bottom.
 
@@ -18,9 +22,9 @@ The first launch uses Traditional Chinese. To switch to English, open **程式�
 
 ### Video and illustrated guide
 
-[![Watch the TW Capture Toolkit introduction in Taiwan Mandarin on YouTube](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
+[![Watch the TW Capture Toolkit introduction in Taiwan Mandarin on YouTube (public.4)](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
 
-[Download the MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [Read the illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Download the A4 PDF (Traditional Chinese)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[Download the MP4 (public.4)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [Read the illustrated guide (Traditional Chinese)](docs/guide.zh-TW.md) · [Download the A4 PDF (Traditional Chinese, public.4)](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 ### Floating toolbar and Windows taskbar shortcut
 
@@ -99,7 +103,17 @@ To enable paragraph grouping, place a lawfully obtained, matching model at the p
 | Windows OCR | Prebuilt `snow-ocr-process` runtime | Rebuilt Windows OCR adapter and optional local paragraph grouping |
 | Release verification | Upstream release workflow | Corresponding source, bundled notices, static-linking and PE import evidence, and SHA-256 for the three release ZIPs |
 
+## Reporting and contributing
+
+- For a usage issue, open an [issue](https://github.com/Job-HK-Wang/tw-capture-toolkit/issues) with your Windows version, portable build version, and steps to reproduce it.
+- See the [contribution guide](CONTRIBUTING.md) before submitting fixes. Follow the private reporting instructions in the [security policy](SECURITY.md) for potential vulnerabilities.
+
 ## Build and verification
+
+Use an x64 Visual Studio Developer PowerShell with CMake 4.2+, Ninja, Python 3.12+, MSVC, .NET 10, Qt, and vcpkg. See the [release metadata](portable-public/release-meta.json) for version and package naming, [release files and licenses](#release-files-and-licenses) for corresponding sources and checksums, and the [test script](portable-public/Test-Public.py) for portable package verification.
+
+<details>
+<summary>Full build and verification instructions</summary>
 
 ### Prerequisites and public inputs
 
@@ -211,9 +225,11 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
     -p:UseArtifactsOutput=true "-p:ArtifactsPath=$checkArtifacts" -- $meta.runtime_version
 ```
 
+</details>
+
 ## Release files and licenses
 
-The [v1.6.5-public.5 release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) provides these files and `SHA256SUMS.txt`.
+The [v1.6.5-public.5 release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.5) provides these files and `SHA256SUMS.txt`.
 
 | File | Contents |
 | --- | --- |
