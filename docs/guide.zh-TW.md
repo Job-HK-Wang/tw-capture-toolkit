@@ -1,10 +1,10 @@
 # TW Capture Toolkit 使用說明書
 
-適用於 `v1.6.5-public.4` 的 Windows x64 可攜版。
+適用於 TW Capture Toolkit 的 Windows x64 可攜版。下載步驟指向最新發行。截圖、介紹影片和 PDF 取自 `public.4`，畫面可能與目前版本略有不同。
 
 想把畫面上的資訊保存下來？先用雪花選單截圖，加上箭頭和序號，再選擇儲存或貼到其他程式。這份指南用虛構的單車社活動公告，示範從截圖到錄影的操作。
 
-[在 YouTube 觀看介紹影片](https://youtu.be/-RM0W2QL6fE) · [下載 MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[在 YouTube 觀看介紹影片（public.4）](https://youtu.be/-RM0W2QL6fE) · [下載 MP4（public.4）](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [下載 A4 PDF（public.4）](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 - [開始使用](#開始使用)
 - [擷取、標註與儲存](#擷取標註與儲存)
@@ -20,16 +20,16 @@
 
 可攜版解壓縮後即可執行。程式會把設定存在自己的資料夾，日後也可一起備份。
 
-1. 從 [v1.6.5-public.4 的發行頁](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.4) 下載 `SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip`。
-2. 如需確認下載檔完整，可一併下載 `SHA256SUMS.txt`。SHA-256 像是檔案的指紋，可用來比對下載結果。從下載資料夾開啟 PowerShell，執行下列指令，將結果與清單中相同檔名的那一列比對。
+1. 從[最新版發行頁](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest)下載檔名以 `-windows-x64-portable.zip` 結尾的檔案。
+2. 如需確認下載檔完整，可一併下載同一次發行的 `SHA256SUMS.txt`。SHA-256 像是檔案的指紋，可用來比對下載結果。從下載資料夾開啟 PowerShell，執行下列指令，將結果與清單中相同檔名的那一列比對。
 
    ```powershell
-   Get-FileHash '.\SnowShot-1.6.5-zh-TW-public.4-windows-x64-portable.zip' -Algorithm SHA256
+   Get-FileHash -LiteralPath (Read-Host '輸入下載的 Windows x64 可攜 ZIP 路徑') -Algorithm SHA256
    ```
 
 ![發行頁的 Windows x64 可攜版 ZIP 與 SHA256SUMS.txt](images/guide/01-release-download.png)
 
-圖 1　① Windows x64 可攜版 ZIP　② 用於比對檔案的 `SHA256SUMS.txt`。
+圖 1（`public.4` 示意）　① Windows x64 可攜版 ZIP　② 用於比對檔案的 `SHA256SUMS.txt`。
 
 ### 解壓縮並開啟雪花選單
 
