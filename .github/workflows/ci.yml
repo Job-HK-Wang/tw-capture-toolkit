@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qt-cmake-contract:
+    name: Qt/CMake contract
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check CMake and Ninja
+        shell: pwsh
+        run: Get-Command -Name cmake, ninja -ErrorAction Stop | Out-Null
+
+      - name: Run Qt/CMake contract tests
+        shell: pwsh
+        run: python -B scripts/test-qt-cmake-contract.py -v
