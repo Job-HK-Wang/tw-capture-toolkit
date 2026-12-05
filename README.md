@@ -2,26 +2,30 @@
 
 **臺灣繁中截圖工具箱 · 基於 Snow Shot 的非官方衍生版**
 
-**臺灣繁體中文** · [English](README.en.md) · [下載 Windows x64 可攜版](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [改版紀錄](CHANGELOG.md)
+**臺灣繁體中文** · [English](README.en.md) · [下載 Windows x64 可攜版](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) · [圖文指南](docs/guide.zh-TW.md) · [問題回報](https://github.com/Job-HK-Wang/tw-capture-toolkit/issues) · [改版紀錄](CHANGELOG.md)
 
 [![CI](https://github.com/Job-HK-Wang/tw-capture-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Job-HK-Wang/tw-capture-toolkit/actions/workflows/ci.yml)
 
-TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/snow-shot) 為基礎，沿用上游的截圖、標註、固定畫面、捲動截圖與螢幕錄製等功能。原始專案、作者與授權聲明見[上游 README 原文](README.upstream.md)及[授權資訊](LICENSE.md)。本版基於上游[標籤 `v1.6.5_snow-shot`](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot)，上游提交為 [`95b7074`](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f)。[上游 Releases](https://github.com/mg-chao/snow-shot/releases) 提供原版。
+TW Capture Toolkit 以 [mg-chao 維護的 Snow Shot](https://github.com/mg-chao/snow-shot) 為基礎，沿用上游的截圖、標註、固定畫面、捲動截圖與螢幕錄製等功能。原始專案、作者與授權聲明見[上游 README 原文](README.upstream.md)及[授權資訊](LICENSE.md)。本版基於上游[標籤 `v1.6.5_snow-shot`](https://github.com/mg-chao/snow-shot/tree/v1.6.5_snow-shot)，上游提交為 [`95b7074`](https://github.com/mg-chao/snow-shot/commit/95b70740db88692374b71573ea1c77b4c5dc0b0f)。[上游發行頁](https://github.com/mg-chao/snow-shot/releases)提供原版和其他平台的下載方式。
 
 此改版新增或調整半透明桌面雪花選單、線條拉彎與自由折線、圖文蓋章、Windows 內建離線 OCR，以及 Google 網頁與本機 Ollama 兩種翻譯方式。版本為 `1.6.5-public.5`，發行 ZIP 與啟動程式沿用 `SnowShot-…` 檔名。
 
+[![半透明雪花選單的桌面功能與繪圖工具](docs/images/guide/03-snowflake-menu.png)](docs/guide.zh-TW.md)
+
+雪花選單示意圖來自 `public.4`。
+
 ## 快速上手
 
-1. 從 [Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) 下載 `SnowShot-1.6.5-zh-TW-public.5-windows-x64-portable.zip`，完整解壓縮至可寫入的資料夾。可用隨附的 `SHA256SUMS.txt` 驗證下載。
+1. 從[最新版發行頁](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest)下載檔名以 `-windows-x64-portable.zip` 結尾的檔案，完整解壓縮至可寫入的資料夾。可用同一次發行的 `SHA256SUMS.txt` 驗證下載。
 2. 開啟 `SnowShot-翻譯版.exe`。可攜包已含 .NET Runtime 與 ASP.NET Core 10.0.15。
 3. 點桌面雪花，在「桌面功能」與「繪圖工具」兩個分頁切換。想變更快捷鍵、介面或翻譯設定，可從選單底部開啟「程式設定」。切換語系時，前往「一般」→「語言」。
 4. 首次啟動會將設定寫入 `bin/portable/config.json`，預設臺灣繁體中文（`zh_TW`）與手動檢查更新。遠端 MCP 預設停用，翻譯服務用的兩把金鑰在本機產生。
 
 ### 介紹影片與圖文說明書
 
-[![在 YouTube 觀看 TW Capture Toolkit 繁體中文介紹影片](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
+[![在 YouTube 觀看 TW Capture Toolkit 繁體中文介紹影片（public.4）](docs/images/guide/video-cover-zh-TW.png)](https://youtu.be/-RM0W2QL6fE)
 
-[下載 MP4](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [線上圖文說明書](docs/guide.zh-TW.md) · [下載 A4 PDF](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
+[下載 MP4（public.4）](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-intro-zh-TW.mp4) · [線上圖文說明書](docs/guide.zh-TW.md) · [下載 A4 PDF（public.4）](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/download/v1.6.5-public.4/TW-Capture-Toolkit-v1.6.5-public.4-guide-zh-TW.pdf)
 
 ### 浮動工具列與工作列捷徑
 
@@ -82,7 +86,17 @@ Windows 版首次啟動預設顯示半透明懸浮雪花圖示，單點即可開
 | Windows OCR | 使用上游 OCR 執行元件及模型 | Windows.Media.Ocr 轉接器與可使用選配模型的本機段落分析器 |
 | 發行內容 | 上游的既有建置及封裝 | 可攜包、對應原始碼、靜態相依來源及 SHA-256 清單 |
 
+## 回報與貢獻
+
+- 使用問題請在 [Issues](https://github.com/Job-HK-Wang/tw-capture-toolkit/issues) 附上可攜版版本、Windows 版本與重現步驟。
+- 提交修正請見[貢獻指南](CONTRIBUTING.md)。安全漏洞請透過[資安政策](SECURITY.md)所列的私下回報入口提交。
+
 ## 建置與驗證
+
+請使用 Visual Studio x64 Developer PowerShell，並備妥 CMake 4.2+、Ninja、Python 3.12+、MSVC、.NET 10、Qt 及 vcpkg。建置版號與套件名稱見[發行設定](portable-public/release-meta.json)。[發行檔案與授權](#發行檔案與授權)列有對應原始碼和 SHA-256 清單。可攜包驗收請使用[測試腳本](portable-public/Test-Public.py)。
+
+<details>
+<summary>完整建置與驗證</summary>
 
 從原始碼根目錄使用 Visual Studio x64 Developer PowerShell。版本設定集中於 [release-meta.json](portable-public/release-meta.json)。
 
@@ -181,9 +195,11 @@ $checkArtifacts = Join-Path $work 'check-artifacts'
     -p:UseArtifactsOutput=true "-p:ArtifactsPath=$checkArtifacts" -- $meta.runtime_version
 ```
 
+</details>
+
 ## 發行檔案與授權
 
-[GitHub Release](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/latest) 提供以下檔案，ZIP 檔名前綴為 `SnowShot-1.6.5-zh-TW-public.5`。
+[`public.5` 發行頁](https://github.com/Job-HK-Wang/tw-capture-toolkit/releases/tag/v1.6.5-public.5)提供以下檔案，ZIP 檔名前綴為 `SnowShot-1.6.5-zh-TW-public.5`。
 
 - `-windows-x64-portable.zip` 含可攜程式、封裝執行階段和 `share/snow-shot/licenses/LICENSES.txt`。
 - `-source.zip` 含程式、啟動器、Windows OCR 轉接器、建置腳本與稽核工具的對應原始碼。
